@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Merry Christmas</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;background:linear-gradient(#0b1d3a,#16335c 70%,#1d406e);color:#fff;font-family:Georgia,serif;text-align:center;overflow-x:hidden}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:5}
+main{max-width:640px;margin:0 auto;padding:40px 20px}
+h1{font-size:clamp(2.2rem,9vw,4rem);color:#ffd66b;text-shadow:0 0 18px rgba(255,214,107,.6)}
+.date{margin:8px 0 20px;opacity:.85;letter-spacing:2px}
+svg{width:min(320px,80%);height:auto}
+.light{animation:blink 1.4s infinite alternate}
+.light:nth-of-type(even){animation-delay:.7s}
+@keyframes blink{from{opacity:.25}to{opacity:1}}
+p.wish{font-size:1.15rem;line-height:1.7;margin:20px 0}
+input,button{font:inherit;font-size:1rem;border-radius:30px;padding:12px 20px;border:0;margin:6px}
+input{background:#fff;color:#222;max-width:100%}
+button{background:#c8102e;color:#fff;cursor:pointer}
+button:hover{background:#e01d3d}
+#gift{margin-top:24px;background:#fff;color:#1b4d2e;border-radius:16px;padding:22px;font-size:1.15rem;line-height:1.6;display:none}
+#spinbox{margin-top:36px}
+.wrap{position:relative;width:min(280px,80vw);aspect-ratio:1;margin:16px auto}
+#wheel{width:100%;height:100%;border-radius:50%;border:8px solid #ffd66b;transition:transform 4s cubic-bezier(.15,.7,.1,1);background:conic-gradient(#c8102e 0 60deg,#1a7a46 0 120deg,#d98200 0 180deg,#7b3fa0 0 240deg,#1768ac 0 300deg,#c2416b 0);position:relative}
+#wheel span{position:absolute;inset:0;transform:rotate(var(--a));padding-top:8%;font-size:2rem}
+.pin{position:absolute;top:-10px;left:50%;transform:translateX(-50%);border:14px solid transparent;border-top:28px solid #fff;z-index:2}
+#prize{font-size:1.25rem;min-height:3em;line-height:1.5}
+#arm{transform-origin:140px 140px;animation:wave 1s ease-in-out infinite alternate}
+@keyframes wave{from{transform:rotate(-12deg)}to{transform:rotate(14deg)}}
+@media (prefers-reduced-motion:reduce){.light,#arm{animation:none}}
+</style>
+</head>
+<body>
+<canvas id="snow"></canvas>
+<main>
+  <h1 id="title">Merry Christmas!</h1>
+  <div class="date">25 DECEMBER</div>
+  <button id="sound">🔔 Play Christmas sound</button><br>
+  <svg viewBox="0 0 300 340" role="img" aria-label="Christmas tree with lights">
+    <rect x="130" y="270" width="40" height="45" fill="#7a4a24"/>
+    <polygon points="150,110 265,280 35,280" fill="#14663a"/>
+    <polygon points="150,70 240,205 60,205" fill="#1a7a46"/>
+    <polygon points="150,35 215,135 85,135" fill="#218f53"/>
+    <polygon points="150,8 158,28 180,29 163,43 169,64 150,52 131,64 137,43 120,29 142,28" fill="#ffd66b"/>
+    <circle class="light" cx="128" cy="110" r="7" fill="#ff4d4d"/>
+    <circle class="light" cx="175" cy="120" r="7" fill="#ffd66b"/>
+    <circle class="light" cx="105" cy="185" r="8" fill="#5cc8ff"/>
+    <circle class="light" cx="160" cy="165" r="8" fill="#ff4d4d"/>
+    <circle class="light" cx="200" cy="190" r="8" fill="#fff"/>
+    <circle class="light" cx="80" cy="260" r="9" fill="#ffd66b"/>
+    <circle class="light" cx="135" cy="235" r="9" fill="#ff4d4d"/>
+    <circle class="light" cx="185" cy="255" r="9" fill="#5cc8ff"/>
+    <circle class="light" cx="230" cy="265" r="9" fill="#ff4d4d"/>
+  </svg>
+    <svg id="santa" viewBox="0 0 200 230" role="button" tabindex="0" aria-label="Santa Claus, tap him" style="width:180px;display:block;margin:10px auto 0;cursor:pointer">
+    <g id="arm"><path d="M140 140 L178 100" stroke="#c8102e" stroke-width="22" stroke-linecap="round"/><circle cx="181" cy="95" r="13" fill="#1b4d2e"/></g>
+    <path d="M60 140 L32 180" stroke="#c8102e" stroke-width="22" stroke-linecap="round"/><circle cx="30" cy="184" r="12" fill="#1b4d2e"/>
+    <rect x="68" y="195" width="26" height="28" rx="8" fill="#222"/><rect x="106" y="195" width="26" height="28" rx="8" fill="#222"/>
+    <ellipse cx="100" cy="162" rx="52" ry="48" fill="#c8102e"/>
+    <rect x="50" y="170" width="100" height="14" fill="#222"/><rect x="90" y="168" width="20" height="18" rx="3" fill="#ffd66b"/>
+    <circle cx="100" cy="82" r="36" fill="#f6c7a4"/>
+    <path d="M64 90 Q60 150 100 158 Q140 150 136 90 Q118 108 100 102 Q82 108 64 90Z" fill="#fff"/>
+    <circle cx="86" cy="76" r="4" fill="#222"/><circle cx="114" cy="76" r="4" fill="#222"/>
+    <circle cx="100" cy="90" r="8" fill="#e88a7a"/>
+    <path d="M90 111 Q100 120 110 111" stroke="#a33" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <path d="M64 58 Q90 0 146 32 L162 62 L136 58Z" fill="#c8102e"/>
+    <rect x="60" y="50" width="80" height="16" rx="8" fill="#fff"/><circle cx="162" cy="66" r="11" fill="#fff"/>
+  </svg>
+  <div id="hoho" aria-live="polite" style="min-height:1.6em;font-size:1.3rem;color:#ffd66b">Tap Santa!</div>
+  <p class="wish">Wishing you joy, good health and happiness.<br>May your Christmas be full of love and your new year be bright.</p>
+  <input id="name" maxlength="30" placeholder="Type a friend's name" aria-label="Friend's name">
+  <button id="open">Open your gift</button>
+  <div id="gift" aria-live="polite"><svg id="bouquet" viewBox="0 0 240 280" role="img" aria-label="Flower bouquet" style="width:200px;display:block;margin:0 auto 8px"><path d="M120 215 Q90 155 60 85" stroke="#2e8b57" stroke-width="5" fill="none"/><path d="M120 215 Q120 125 120 55" stroke="#2e8b57" stroke-width="5" fill="none"/><path d="M120 215 Q150 155 180 85" stroke="#2e8b57" stroke-width="5" fill="none"/><path d="M120 215 Q105 200 90 130" stroke="#2e8b57" stroke-width="5" fill="none"/><path d="M120 215 Q135 200 150 130" stroke="#2e8b57" stroke-width="5" fill="none"/><ellipse cx="60" cy="70" rx="10" ry="15" fill="#e63950" transform="rotate(0 60 85)"/><ellipse cx="60" cy="70" rx="10" ry="15" fill="#e63950" transform="rotate(60 60 85)"/><ellipse cx="60" cy="70" rx="10" ry="15" fill="#e63950" transform="rotate(120 60 85)"/><ellipse cx="60" cy="70" rx="10" ry="15" fill="#e63950" transform="rotate(180 60 85)"/><ellipse cx="60" cy="70" rx="10" ry="15" fill="#e63950" transform="rotate(240 60 85)"/><ellipse cx="60" cy="70" rx="10" ry="15" fill="#e63950" transform="rotate(300 60 85)"/><circle cx="60" cy="85" r="9" fill="#ffd66b"/><ellipse cx="120" cy="40" rx="10" ry="15" fill="#ff8fb1" transform="rotate(0 120 55)"/><ellipse cx="120" cy="40" rx="10" ry="15" fill="#ff8fb1" transform="rotate(60 120 55)"/><ellipse cx="120" cy="40" rx="10" ry="15" fill="#ff8fb1" transform="rotate(120 120 55)"/><ellipse cx="120" cy="40" rx="10" ry="15" fill="#ff8fb1" transform="rotate(180 120 55)"/><ellipse cx="120" cy="40" rx="10" ry="15" fill="#ff8fb1" transform="rotate(240 120 55)"/><ellipse cx="120" cy="40" rx="10" ry="15" fill="#ff8fb1" transform="rotate(300 120 55)"/><circle cx="120" cy="55" r="9" fill="#ffd66b"/><ellipse cx="180" cy="70" rx="10" ry="15" fill="#e63950" transform="rotate(0 180 85)"/><ellipse cx="180" cy="70" rx="10" ry="15" fill="#e63950" transform="rotate(60 180 85)"/><ellipse cx="180" cy="70" rx="10" ry="15" fill="#e63950" transform="rotate(120 180 85)"/><ellipse cx="180" cy="70" rx="10" ry="15" fill="#e63950" transform="rotate(180 180 85)"/><ellipse cx="180" cy="70" rx="10" ry="15" fill="#e63950" transform="rotate(240 180 85)"/><ellipse cx="180" cy="70" rx="10" ry="15" fill="#e63950" transform="rotate(300 180 85)"/><circle cx="180" cy="85" r="9" fill="#ffd66b"/><ellipse cx="90" cy="115" rx="10" ry="15" fill="#b86ee0" transform="rotate(0 90 130)"/><ellipse cx="90" cy="115" rx="10" ry="15" fill="#b86ee0" transform="rotate(60 90 130)"/><ellipse cx="90" cy="115" rx="10" ry="15" fill="#b86ee0" transform="rotate(120 90 130)"/><ellipse cx="90" cy="115" rx="10" ry="15" fill="#b86ee0" transform="rotate(180 90 130)"/><ellipse cx="90" cy="115" rx="10" ry="15" fill="#b86ee0" transform="rotate(240 90 130)"/><ellipse cx="90" cy="115" rx="10" ry="15" fill="#b86ee0" transform="rotate(300 90 130)"/><circle cx="90" cy="130" r="9" fill="#ffd66b"/><ellipse cx="150" cy="115" rx="10" ry="15" fill="#ff9f43" transform="rotate(0 150 130)"/><ellipse cx="150" cy="115" rx="10" ry="15" fill="#ff9f43" transform="rotate(60 150 130)"/><ellipse cx="150" cy="115" rx="10" ry="15" fill="#ff9f43" transform="rotate(120 150 130)"/><ellipse cx="150" cy="115" rx="10" ry="15" fill="#ff9f43" transform="rotate(180 150 130)"/><ellipse cx="150" cy="115" rx="10" ry="15" fill="#ff9f43" transform="rotate(240 150 130)"/><ellipse cx="150" cy="115" rx="10" ry="15" fill="#ff9f43" transform="rotate(300 150 130)"/><circle cx="150" cy="130" r="9" fill="#ffd66b"/><polygon points="70,160 170,160 130,265 110,265" fill="#f3d9b1"/><path d="M120 215 l-30 -14 v28 z M120 215 l30 -14 v28 z" fill="#c8102e"/><circle cx="120" cy="215" r="7" fill="#c8102e"/></svg><div id="msg"></div></div>
+  <section id="spinbox">
+    <h2>Spin for your gift</h2>
+    <div class="wrap"><div class="pin"></div><div id="wheel"><span style="--a:30deg">💐</span><span style="--a:90deg">🍫</span><span style="--a:150deg">🧸</span><span style="--a:210deg">🎂</span><span style="--a:270deg">⭐</span><span style="--a:330deg">🍬</span></div></div>
+    <button id="spin">Spin</button>
+    <div id="prize" aria-live="polite"></div>
+  </section>
+</main>
+<script>
+const c=document.getElementById('snow'),x=c.getContext('2d');
+let flakes=[];
+function size(){c.width=innerWidth;c.height=innerHeight;
+  flakes=Array.from({length:Math.min(180,innerWidth/6)},()=>({x:Math.random()*c.width,y:Math.random()*c.height,r:Math.random()*3+1,s:Math.random()+.4}));}
+function draw(){x.clearRect(0,0,c.width,c.height);x.fillStyle='rgba(255,255,255,.85)';
+  for(const f of flakes){f.y+=f.s;f.x+=Math.sin(f.y/40)*.4;if(f.y>c.height){f.y=-5;f.x=Math.random()*c.width}
+    x.beginPath();x.arc(f.x,f.y,f.r,0,7);x.fill()}
+  requestAnimationFrame(draw)}
+addEventListener('resize',size);size();draw();
+const gifts=["A year full of smiles is coming to you.","Good luck will follow you all year.","You will share many happy moments with people you love.","One of your dreams is getting closer."];
+document.getElementById('open').onclick=()=>{
+  const n=document.getElementById('name').value.trim(),g=document.getElementById('gift');
+  document.getElementById('title').textContent=n?`Merry Christmas, ${n}!`:'Merry Christmas!';
+  document.getElementById('msg').textContent='Flowers for you! '+gifts[Math.floor(Math.random()*gifts.length)];
+  g.style.display='block';
+  g.scrollIntoView({behavior:'smooth',block:'center'});
+};
+const prizes=["💐 Flowers","🍫 Chocolate","🧸 Teddy bear","🎂 Christmas cake","⭐ Lucky star","🍬 Candy"];
+let turn=0;
+document.getElementById('spin').onclick=e=>{
+  const b=e.target,out=document.getElementById('prize');
+  b.disabled=true;out.textContent='Spinning...';
+  const i=Math.floor(Math.random()*6);
+  turn=Math.ceil(turn/360)*360+1800+(360-(30+60*i));
+  document.getElementById('wheel').style.transform=`rotate(${turn}deg)`;
+  setTimeout(()=>{out.textContent='You got: '+prizes[i]+'!';b.disabled=false},4100);
+};
+let ac=null,timer=null;
+const sb=document.getElementById('sound');
+// Jingle Bells (1857, public domain): [frequency Hz, beats]
+const E=659.25,F=698.46,G=783.99,C=523.25,D=587.33;
+const song=[[E,1],[E,1],[E,2],[E,1],[E,1],[E,2],[E,1],[G,1],[C,1.5],[D,.5],[E,4],[F,1],[F,1],[F,1.5],[F,.5],[F,1],[E,1],[E,1],[E,.5],[E,.5],[E,1],[D,1],[D,1],[E,1],[D,2],[G,2]];
+function stop(){clearTimeout(timer);timer=null;if(ac){ac.close();ac=null}window.speechSynthesis&&speechSynthesis.cancel();sb.textContent='🔔 Play Christmas sound'}
+sb.onclick=()=>{
+  if(ac){stop();return}
+  ac=new (window.AudioContext||window.webkitAudioContext)();ac.resume();
+  if(window.speechSynthesis){const u=new SpeechSynthesisUtterance('Merry Christmas!');u.lang='en-US';u.pitch=1.2;speechSynthesis.speak(u)}
+  let t=ac.currentTime+1.6;
+  for(const [f,b] of song){
+    const o=ac.createOscillator(),g=ac.createGain();
+    o.type='triangle';o.frequency.value=f;
+    g.gain.setValueAtTime(.001,t);g.gain.exponentialRampToValueAtTime(.3,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+b*.28);
+    o.connect(g).connect(ac.destination);o.start(t);o.stop(t+b*.28);
+    t+=b*.28;
+  }
+  timer=setTimeout(stop,(t-ac.currentTime)*1000);
+  sb.textContent='⏹ Stop sound';
+};
+const santa=document.getElementById('santa');
+santa.onclick=()=>{
+  document.getElementById('hoho').textContent='Ho ho ho! Merry Christmas!';
+  if(window.speechSynthesis){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance('Ho ho ho! Merry Christmas!');u.lang='en-US';u.pitch=.5;u.rate=.85;speechSynthesis.speak(u)}
+};
+santa.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();santa.onclick()}};
+</script>
+</body>
+</html>
